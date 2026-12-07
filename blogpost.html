@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Browse Goodwords stories by subject and discover something new.">
+  <title>Stories — Goodwords</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+</head>
+<body>
+  <header class="site-header page-shell">
+    <a class="brand" href="index.html" aria-label="Goodwords home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 17.5c4.5-1 7.8-4.3 9-10.5 2.8 4.7 2.3 10.1-2.4 12.1-2.7 1.2-5.3.4-6.6-1.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 18c2-2.2 4.3-4 7-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Goodwords
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="nav-cta" href="compose.html">Write a blog <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="workflow-main posts-main">
+    <a class="text-link workflow-back" href="index.html">← Back home</a>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Stories from the community</p>
+    <h1 class="workflow-title">A little something to read.</h1>
+    <p class="workflow-description">Browse stories by subject, find a new perspective, or share a story of your own. Likes and comments are saved on this device; public post links require a hosted site with shared storage.</p>
+    <p class="published-notice" id="published-notice" role="status" hidden></p>
+
+    <section aria-label="Published blogs">
+      <div class="posts-toolbar">
+        <div class="filter-control">
+          <label for="post-search">Search stories</label>
+          <input id="post-search" type="search" placeholder="Search titles and stories">
+        </div>
+        <div class="filter-control">
+          <label for="category-filter">Filter by subject</label>
+          <select id="category-filter">
+            <option value="">All subjects</option>
+            <option>Personal</option>
+            <option>Lifestyle</option>
+            <option>Travel</option>
+            <option>Food</option>
+            <option>Technology</option>
+            <option>Culture</option>
+            <option>Learning</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <p class="posts-count" id="posts-count" aria-live="polite"></p>
+      </div>
+
+      <p class="form-status" id="posts-status" role="alert"></p>
+      <div class="posts-list" id="posts-list" aria-live="polite"></div>
+      <div class="empty-posts" id="empty-posts" hidden>
+        <h2 id="empty-title">Your first story belongs here.</h2>
+        <p id="empty-description">There are no blogs yet. Start with a thought and publish your first one.</p>
+        <a class="button-primary" href="compose.html">Write a blog</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <a class="brand" href="index.html" aria-label="Goodwords home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 17.5c4.5-1 7.8-4.3 9-10.5 2.8 4.7 2.3 10.1-2.4 12.1-2.7 1.2-5.3.4-6.6-1.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 18c2-2.2 4.3-4 7-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Goodwords
+    </a>
+    <span>Made for the words you haven’t written yet.</span>
+  </footer>
+</body>
+</html>

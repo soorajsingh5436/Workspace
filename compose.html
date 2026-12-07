@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Write and publish a blog post on Goodwords.">
+  <title>Write a blog — Goodwords</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="blog.js" defer></script>
+</head>
+<body>
+  <header class="site-header page-shell">
+    <a class="brand" href="index.html" aria-label="Goodwords home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 17.5c4.5-1 7.8-4.3 9-10.5 2.8 4.7 2.3 10.1-2.4 12.1-2.7 1.2-5.3.4-6.6-1.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 18c2-2.2 4.3-4 7-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Goodwords
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="blogpost.html">Read blogs</a>
+      <a class="nav-cta" href="compose.html" aria-current="page">Write a blog <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="workflow-main writer-main">
+    <a class="text-link workflow-back" href="index.html">← Back home</a>
+    <p class="eyebrow" id="composer-eyebrow"><span class="eyebrow-dot"></span> Your story, your way</p>
+    <h1 class="workflow-title" id="composer-title">Write it your way.</h1>
+    <p class="workflow-description" id="composer-description">Start with a title and a blank page. Text, URLs, and placed uploads save as a draft on this device; unplaced media is added above your story when you publish.</p>
+
+    <form class="blog-form writer-form" id="blog-form">
+      <div class="form-field writer-title-field">
+        <label for="post-title">Blog title</label>
+        <input id="post-title" name="title" type="text" maxlength="120" placeholder="Title" required>
+      </div>
+
+      <div class="writer-status-row">
+        <p id="draft-status" role="status">Drafts are saved automatically on this device.</p>
+        <span id="writer-count">0 words · 0 characters</span>
+      </div>
+
+      <div class="form-field writer-body-field">
+        <label id="post-content-label">Your blog</label>
+        <div class="editor-toolbar" id="editor-toolbar" role="toolbar" aria-label="Blog text formatting">
+          <button class="toolbar-button" type="button" data-command="bold" aria-label="Bold" title="Bold"><strong>B</strong></button>
+          <button class="toolbar-button" type="button" data-command="italic" aria-label="Italic" title="Italic"><em>I</em></button>
+          <button class="toolbar-button" type="button" data-command="underline" aria-label="Underline" title="Underline"><u>U</u></button>
+          <button class="toolbar-button" type="button" data-command="insertUnorderedList" aria-label="Bulleted list" title="Bulleted list">• List</button>
+          <label class="editor-select">
+            <span>Size</span>
+            <select id="font-size" aria-label="Font size">
+              <option value="2">Small</option>
+              <option value="3" selected>Normal</option>
+              <option value="4">Large</option>
+              <option value="5">Extra large</option>
+              <option value="6">Display</option>
+            </select>
+          </label>
+          <label class="editor-select">
+            <span>Font</span>
+            <select id="font-style" aria-label="Font style">
+              <option value="Arial">Sans serif</option>
+              <option value="Georgia">Editorial serif</option>
+              <option value="monospace">Monospace</option>
+            </select>
+          </label>
+          <label class="editor-select">
+            <span>Block</span>
+            <select id="block-style" aria-label="Paragraph style">
+              <option value="p">Paragraph</option>
+              <option value="h2">Heading</option>
+              <option value="h3">Subheading</option>
+              <option value="blockquote">Quote</option>
+            </select>
+          </label>
+        </div>
+        <div class="rich-editor" id="post-editor" contenteditable="true" role="textbox" aria-labelledby="post-content-label" aria-multiline="true" spellcheck="true" data-placeholder="Start wherever it feels right..."></div>
+        <input id="post-content" name="content" type="hidden">
+        <input id="post-content-html" name="contentHtml" type="hidden">
+        <span class="field-hint">Select text and use the toolbar to change its size, font, emphasis, or paragraph style.</span>
+      </div>
+
+      <fieldset class="writer-details">
+        <legend>Story details</legend>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="post-category">Subject category</label>
+            <select id="post-category" name="category" required>
+              <option value="" selected disabled>Choose a category</option>
+              <option>Personal</option>
+              <option>Lifestyle</option>
+              <option>Travel</option>
+              <option>Food</option>
+              <option>Technology</option>
+              <option>Culture</option>
+              <option>Learning</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="post-author">Author name <span class="field-hint">(optional)</span></label>
+            <input id="post-author" name="author" type="text" maxlength="60" placeholder="Your name">
+          </div>
+        </div>
+        <div class="form-field writer-excerpt-field">
+          <label for="post-excerpt">Short introduction</label>
+          <input id="post-excerpt" name="excerpt" type="text" maxlength="240" placeholder="What is your story about?" required>
+          <span class="field-hint">A one-sentence preview readers will see before your post.</span>
+        </div>
+      </fieldset>
+
+      <details class="media-details" id="media-details">
+        <summary>Add images, video, or links <span>Optional</span></summary>
+        <fieldset class="media-fieldset">
+          <p class="media-help">Place media at the cursor as you write. Any media you leave unplaced appears in a gallery above your blog.</p>
+          <p class="media-help" id="edit-media-note" hidden>Keep existing media, or remove items below. Changes apply when you save.</p>
+          <div class="existing-media" id="existing-media" hidden>
+            <p class="existing-media-heading">Media in this story</p>
+            <ul id="existing-media-list"></ul>
+          </div>
+
+          <div class="media-option-grid">
+            <section class="media-option-card" aria-labelledby="image-options-title">
+              <h3 id="image-options-title">Images</h3>
+              <div class="media-option-fields">
+                <div class="form-field">
+                  <label for="image-files">Upload images <span class="field-hint">(optional)</span></label>
+                  <input id="image-files" name="imageFiles" type="file" accept="image/*" multiple>
+                  <span class="field-hint">Up to 4 images, 5 MB each.</span>
+                  <button class="media-insert-button" id="insert-image-files" type="button">Place selected images at cursor</button>
+                </div>
+                <div class="form-field">
+                  <label for="image-url">Image URL <span class="field-hint">(optional)</span></label>
+                  <input id="image-url" name="imageUrl" type="text" inputmode="url" maxlength="2048" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-field">
+                  <label for="image-alt">Image description <span class="field-hint">(optional)</span></label>
+                  <input id="image-alt" name="imageAlt" type="text" maxlength="160" placeholder="Describe the image">
+                  <button class="media-insert-button" id="insert-image-url" type="button">Place image URL at cursor</button>
+                </div>
+              </div>
+            </section>
+            <section class="media-option-card" aria-labelledby="video-options-title">
+              <h3 id="video-options-title">Video</h3>
+              <div class="media-option-fields">
+                <div class="form-field">
+                  <label for="video-file">Upload a video <span class="field-hint">(optional)</span></label>
+                  <input id="video-file" name="videoFile" type="file" accept="video/*">
+                  <span class="field-hint">One video, up to 25 MB.</span>
+                  <button class="media-insert-button" id="insert-video-file" type="button">Place video at cursor</button>
+                </div>
+                <div class="form-field">
+                  <label for="video-url">Video URL <span class="field-hint">(optional)</span></label>
+                  <input id="video-url" name="videoUrl" type="text" inputmode="url" maxlength="2048" placeholder="YouTube, Vimeo, or direct video URL">
+                </div>
+                <div class="form-field">
+                  <label for="video-caption">Video description <span class="field-hint">(optional)</span></label>
+                  <input id="video-caption" name="videoCaption" type="text" maxlength="160" placeholder="Describe the video">
+                  <button class="media-insert-button" id="insert-video-url" type="button">Place video URL at cursor</button>
+                </div>
+              </div>
+            </section>
+            <section class="media-option-card" aria-labelledby="link-options-title">
+              <h3 id="link-options-title">Link</h3>
+              <div class="media-option-fields">
+                <div class="form-field">
+                  <label for="link-url">Website URL <span class="field-hint">(optional)</span></label>
+                  <input id="link-url" name="linkUrl" type="text" inputmode="url" maxlength="2048" placeholder="https://example.com">
+                </div>
+                <div class="form-field">
+                  <label for="link-label">Link text <span class="field-hint">(optional)</span></label>
+                  <input id="link-label" name="linkLabel" type="text" maxlength="120" placeholder="What should the link say?">
+                  <button class="media-insert-button" id="insert-link-url" type="button">Place link at cursor</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </fieldset>
+      </details>
+
+      <p class="form-status" id="form-status" role="alert"></p>
+      <div class="form-actions">
+        <button class="button-primary" type="submit">
+          Publish blog
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a class="text-link" href="blogpost.html">Browse published blogs</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer page-shell">
+    <a class="brand" href="index.html" aria-label="Goodwords home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 17.5c4.5-1 7.8-4.3 9-10.5 2.8 4.7 2.3 10.1-2.4 12.1-2.7 1.2-5.3.4-6.6-1.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 18c2-2.2 4.3-4 7-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Goodwords
+    </a>
+    <span>Made for the words you haven’t written yet.</span>
+  </footer>
+</body>
+</html>
